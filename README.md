@@ -1,82 +1,57 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Iury Ravanello — ondas vermelhas e azuis se encontram e formam um infinito roxo" width="100%">
-
-<br>
-
-**Prazer, Iury Ravanello.**
-Eu crio sistemas web que resolvem problemas de gente de verdade — um studio de beleza,
-uma estudante de publicidade, as contas de uma casa — do banco de dados até o app
-instalado na tela do celular.
+<img src="assets/banner.svg" alt="Iury Ravanello" width="100%">
 
 </div>
 
----
+<br>
 
-## ✦ Sobre mim
+Oi, aqui é Iury. Faço sistemas web do começo ao fim: modelo o banco, escrevo a API, desenho as telas e coloco no ar. A maior parte do que construí até agora nasceu de um problema concreto de alguém próximo, como a agenda de um studio de beleza, a rotina de faculdade de uma estudante de publicidade e as contas aqui de casa.
 
-- 🛠️ **Full-stack com foco em produto.** Gosto de entender a rotina de quem vai usar antes de escrever a primeira linha.
-- 📱 **Mobile primeiro.** A maior parte do que eu faço é usada no celular, no meio do dia a dia — então precisa ser rápido, claro e funcionar até sem sinal.
-- 🤖 **IA aplicada com limites claros.** Modelos que ajudam, sugerem e operam o sistema por conversa, mas nunca apagam nada sem confirmação.
-- 🧪 **Regra de negócio tem teste.** Dinheiro em centavos inteiros, fuso horário tratado de propósito, dados pessoais tratados conforme a LGPD.
+Costumo trabalhar com Next.js e TypeScript, pensando primeiro no celular, porque é nele que essas pessoas usam o que eu faço. Quando faz sentido, coloco IA no meio, mas com limites bem definidos no código.
 
----
+## Projetos
 
-## ✦ Projetos em destaque
+<a href="https://github.com/ravanello1/dell-app"><img src="assets/dell-app.svg" alt="Dell App" width="100%"></a>
 
-<a href="https://github.com/ravanello1/dell-app"><img src="assets/dell-app.svg" alt="Dell App — gestão de studio de beleza" width="100%"></a>
+Sistema de gestão do Dell Beauty Studio, em Curitiba. Reúne agenda, fichas de clientes e estoque, e funciona como PWA: instala no celular e no computador direto pelo navegador.
 
-O sistema de gestão do **Dell Beauty Studio**, em Curitiba. Junta agenda, ficha de clientes e controle de estoque num só lugar e instala como aplicativo no celular e no computador, sem loja de apps.
+A agenda foi feita do zero, sem biblioteca de calendário, porque as opções prontas são pensadas para mouse e o app é usado no celular, entre um atendimento e outro. O sistema impede dois atendimentos no mesmo horário e diz com qual cliente o horário conflita. O estoque é calculado a partir do histórico de entradas e saídas, então o saldo sempre pode ser refeito. Como guarda dados pessoais e anotações de saúde, segue a LGPD: cada papel (proprietária, profissional, recepção) vê só o que precisa, e dá para exportar ou apagar os dados de uma cliente.
 
-- 📅 **Agenda feita à mão**, pensada para o toque: sem sobreposição de horários e com aviso de *com quem* o horário bate.
-- 📦 **Estoque com razão contábil**: cada entrada e saída vira movimento, e o saldo sempre pode ser reconstruído.
-- 🔐 **Papéis e LGPD**: proprietária, profissional e recepção enxergam coisas diferentes; notas de saúde ficam restritas, com exportação e exclusão de dados da cliente.
-- 📶 **PWA com service worker próprio**: a agenda do dia continua legível sem internet e nunca fica presa numa versão antiga.
-- 🧱 Monolito modular (`modules/` em fatias verticais), testes com Vitest e Playwright, deploy na Vercel com banco no Turso.
+Por dentro é um monolito dividido em módulos, com testes em Vitest e Playwright, hospedado na Vercel com banco no Turso. [Ver repositório](https://github.com/ravanello1/dell-app)
 
-<p align="right"><a href="https://github.com/ravanello1/dell-app"><b>Ver repositório →</b></a></p>
+<br>
 
-<img src="assets/dell-ai.svg" alt="Dell AI — centro de operações com IA" width="100%">
+<img src="assets/dell-ai.svg" alt="Dell AI" width="100%">
 
-Um **centro de operações pessoal** para uma estudante de Publicidade e Propaganda: de um lado, o painel do semestre (disciplinas, notas, faltas e entregas importadas do portal da faculdade); do outro, um estúdio de criação com a **IArinha**, uma assistente que escreve no estilo dela.
+Um painel pessoal para uma estudante de Publicidade e Propaganda. Uma parte mostra o semestre (disciplinas, notas, faltas e entregas, importadas do portal da faculdade). A outra é um espaço de criação com a IArinha, uma assistente que aprende o jeito dela de escrever.
 
-- 🧠 **Aprende o jeito de escrever** com perfil de estilo aprovado pela usuária e memória vetorial dos textos finalizados (embeddings locais).
-- 🌐 **Pesquisa na web** sozinha quando precisa e cita a fonte.
-- 💬 **Opera o sistema por conversa** ("cadastra a prova dia 15", "marca a resenha como entregue"), sempre por um cartão editável de confirmação. Ela nunca apaga nada e nunca altera os dados oficiais da faculdade.
-- ☁️ **Nuvem com reserva local**: usa o Qwen na nuvem e cai automaticamente para um modelo local (Ollama/gemma3) se a rede falhar.
-- 🛡️ Roda numa VPS própria com Docker, e o único acesso é pela tailnet do Tailscale, sem tela de senha nem porta aberta para o mundo.
+O aprendizado vem de um perfil de estilo que ela mesma aprova e de uma memória dos textos que já finalizou, buscada por similaridade. A IArinha também pesquisa na web e cadastra coisas no sistema a partir da conversa ("marca a resenha como entregue"), sempre mostrando um cartão para confirmar antes de gravar. Ela não consegue apagar nada nem mexer nos dados oficiais da faculdade, e isso é garantido pelo código, não pelo modelo.
 
-<p align="right"><sub>🔒 repositório privado</sub></p>
+A conversa usa o Qwen na nuvem e, se a conexão cair, passa para um modelo local no Ollama. Tudo roda numa VPS com Docker, acessível só pela rede privada do Tailscale. (repositório privado)
 
-<img src="assets/financas.svg" alt="Finanças da Casa — finanças domésticas" width="100%">
+<br>
 
-Uma aplicação de **finanças domésticas** para a família, com login Google e acesso por convite. A ideia é ver o mês do jeito que ele realmente acontece: do salário até o próximo salário.
+<img src="assets/financas.svg" alt="Finanças da Casa" width="100%">
 
-- 🗓️ **Mês financeiro ajustável ao dia do pagamento**, com fechamento e reabertura, e mês fechado não aceita alterações.
-- 💳 **Cartões de crédito de verdade**: fechamento, vencimento, limite usado e compras parceladas em até 120 vezes, separando compra, fatura paga e fluxo de caixa.
-- 🏦 **Importação Open Finance** com prévia e sem lançamentos duplicados.
-- 🧾 **Auditoria e exclusão lógica** de tudo; valores sempre calculados em centavos inteiros.
-- 🎨 **Dois visuais sobre os mesmos dados**, trocados em Ajustes sem recarregar a página; gráficos interativos, calendário e linha do tempo.
-- ⚙️ Next.js 16, React 19, PostgreSQL com Prisma, Auth.js e testes de integração e navegador.
+O controle financeiro da família. O mês vai de um salário ao outro em vez de seguir o calendário, e cada mês pode ser fechado para não ser mais alterado.
 
-<p align="right"><sub>🔒 repositório privado</sub></p>
+Os cartões de crédito têm fechamento, vencimento e limite, e as compras podem ser parceladas em até 120 vezes, mantendo separados a compra, a fatura paga e o dinheiro que de fato saiu da conta. Extratos do banco entram por Open Finance, com prévia e sem duplicar lançamentos. Todos os valores são calculados em centavos inteiros e toda alteração fica registrada.
 
----
+Feito com Next.js 16, PostgreSQL, Prisma e login Google por convite, com testes de integração e de navegador. (repositório privado)
 
-## ✦ Outros trabalhos
+## Outros trabalhos
 
-| Projeto | O que é |
+| Projeto | Sobre |
 |---|---|
-| [**Dell Beauty Studio**](https://github.com/ravanello1/dellbeauty) | Site do studio: procedimentos (cílios, brow lamination, lash lifting) e contato. |
-| [**IARA — Media Kit**](https://github.com/ravanello1/IARA-media-kit) | Media kit de uma comunicadora estratégica e desenvolvedora de marcas. |
-| [**Template Odonto**](https://github.com/ravanello1/template-odonto) | Modelo de site para clínicas odontológicas. |
-| [**Controle de Jornada**](https://github.com/ravanello1/jornada-amancio) | Calculadora de horários: a partir da entrada e do intervalo, diz a hora de saída do expediente. |
-| [**Screenmatch**](https://github.com/ravanello1/spring-screenmatch-w-web) | Estudo de Java com Spring Boot que consome a API do OMDb para buscar séries. |
-| [**Alura IaC**](https://github.com/ravanello1/alura-IaC) · [**Bikcraft**](https://github.com/ravanello1/bikcraft) · [**Portfólio Origamid**](https://github.com/ravanello1/portfolio-origamid) | Estudos de infraestrutura como código, HTML/CSS e front-end. |
+| [Dell Beauty Studio](https://github.com/ravanello1/dellbeauty) | Site do studio, com os procedimentos e o contato. |
+| [IARA Media Kit](https://github.com/ravanello1/IARA-media-kit) | Media kit de uma comunicadora e desenvolvedora de marcas. |
+| [Template Odonto](https://github.com/ravanello1/template-odonto) | Modelo de site para clínicas odontológicas. |
+| [Controle de Jornada](https://github.com/ravanello1/jornada-amancio) | Calcula a hora de saída a partir da entrada e do intervalo. |
+| [Screenmatch](https://github.com/ravanello1/spring-screenmatch-w-web) | Estudo de Java e Spring Boot consumindo a API do OMDb. |
+| [Alura IaC](https://github.com/ravanello1/alura-IaC), [Bikcraft](https://github.com/ravanello1/bikcraft), [Portfólio Origamid](https://github.com/ravanello1/portfolio-origamid) | Estudos de infraestrutura como código e front-end. |
 
----
-
-## ✦ Com o que eu trabalho
+## Stack
 
 <div align="center">
 
@@ -90,7 +65,7 @@ Uma aplicação de **finanças domésticas** para a família, com login Google e
 **IA**<br>
 <img src="https://img.shields.io/badge/Ollama-1a0b2e?style=for-the-badge&logo=ollama&logoColor=c4a1ff" alt="Ollama">
 <img src="https://img.shields.io/badge/Qwen-1a0b2e?style=for-the-badge&logo=alibabacloud&logoColor=c4a1ff" alt="Qwen">
-<img src="https://img.shields.io/badge/Embeddings_%26_RAG-1a0b2e?style=for-the-badge" alt="Embeddings e RAG">
+<img src="https://img.shields.io/badge/Embeddings-1a0b2e?style=for-the-badge" alt="Embeddings">
 
 **Back-end, dados e infraestrutura**<br>
 <img src="https://img.shields.io/badge/Node.js-06102b?style=for-the-badge&logo=nodedotjs&logoColor=5b9bff" alt="Node.js">
@@ -111,17 +86,8 @@ Uma aplicação de **finanças domésticas** para a família, com login Google e
 
 ---
 
-## ✦ Como eu gosto de construir
-
-> **Simples por fora, cuidadoso por dentro.**
-
-1. **Entender a rotina primeiro.** O calendário do Dell App é feito à mão porque as bibliotecas prontas foram pensadas para mouse, e o app é usado no celular, no meio de um atendimento.
-2. **A fonte da verdade é explícita.** Estoque vem do histórico de movimentos; finanças, de lançamentos auditados; notas da faculdade, do portal oficial.
-3. **A IA propõe, a pessoa decide.** Toda ação feita por conversa passa por confirmação, e as regras de segurança estão no código, não na boa vontade do modelo.
-4. **Documentar para quem vem depois**, sejam pessoas ou agentes de IA trabalhando junto no mesmo projeto.
-
 <br>
 
 <div align="center">
-  <img src="assets/footer.svg" alt="Obrigado pela visita" width="100%">
+  <img src="assets/footer.svg" alt="" width="100%">
 </div>
