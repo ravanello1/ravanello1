@@ -6,39 +6,70 @@
 
 <br>
 
-Oi, aqui é Iury. Faço sistemas web do começo ao fim: modelo o banco, escrevo a API, desenho as telas e coloco no ar. A maior parte do que construí até agora nasceu de um problema concreto de alguém próximo, como a agenda de um studio de beleza, a rotina de faculdade de uma estudante de publicidade e as contas aqui de casa.
+Oi, aqui é Iury. Faço sistemas web do banco de dados à tela do celular, em projetos pessoais e em sistemas corporativos. No trabalho, automatizo processos que dependiam de alguém fazer à mão e deixo sistemas internos mais rápidos.
 
-Costumo trabalhar com Next.js e TypeScript, pensando primeiro no celular, porque é nele que essas pessoas usam o que eu faço. Quando faz sentido, coloco IA no meio, mas com limites bem definidos no código.
+## Automação e performance no trabalho
 
-## Projetos
+Trabalho num portal interno de gestão de obras de uma grande empresa do setor elétrico, com mais de dez aplicações e mais de 330 merge requests integrados desde outubro de 2026.
+
+**Planilhas que chegam sozinhas ao banco.** Antes, alguém rodava um script no próprio computador. Agora, quando a planilha muda, ela chega ao banco sem ninguém tocar em nada, validada e comparada com o que já estava lá.
+
+```mermaid
+flowchart LR
+  A[SharePoint] --> B[Power Automate] --> C[Google Drive] --> D[Apps Script] --> E[Cloud Storage] --> F[Cloud Run Job] --> G[(PostgreSQL)]
+  classDef red fill:#e11d48,stroke:#ff5a6e,color:#fff
+  classDef purple fill:#7c3aed,stroke:#a855f7,color:#fff
+  classDef blue fill:#2563eb,stroke:#5b9bff,color:#fff
+  class A,B red
+  class C,D,E purple
+  class F,G blue
+```
+
+**Medir primeiro, otimizar depois.** Antes de mudar qualquer coisa, analisei 48 mil requisições nos logs para achar as telas mais lentas e as mais usadas. Depois ataquei duas frentes:
+
+- **o navegador baixar menos:** compressão e cache no nginx e carregamento sob demanda, para cada tela baixar só o código de que precisa;
+- **o banco responder mais rápido:** índices parciais no PostgreSQL, paginação em duas etapas, cache recalculado em segundo plano e uma chamada em lote no lugar de uma chamada por cartão.
+
+| O que foi medido | Antes | Depois | Ganho | Onde foi medido |
+|---|---:|---:|---:|---|
+| Dados baixados ao abrir o kanban principal | 2,5&nbsp;MB | 232&nbsp;KB | 11x&nbsp;menos | build do front-end |
+| Dados baixados na tela de login | 2,7&nbsp;MB | 116&nbsp;KB | 23x&nbsp;menos | build do front-end |
+| Tempo para abrir o quadro mais lento, num acesso típico (mediana) | 1,89&nbsp;s | 0,61&nbsp;s | 3x&nbsp;mais&nbsp;rápido | ambiente de desenvolvimento |
+| O mesmo quadro, nos 5% de acessos mais demorados (p95) | 8,8&nbsp;s | 2,5&nbsp;s | 3,5x&nbsp;mais&nbsp;rápido | ambiente de desenvolvimento |
+| Gráficos filtrados por região | 6,8&nbsp;s | 0,75&nbsp;s | 9x&nbsp;mais&nbsp;rápido | teste local |
+| Opções de filtro calculadas sobre 170 mil registros | 17&nbsp;s | 0,3&nbsp;s | 57x&nbsp;mais&nbsp;rápido | teste local, base sintética |
+
+<details>
+<summary>Mais detalhes</summary>
+
+<br>
+
+Na primeira carga real, a planilha salva às 7h41 estava no banco logo depois das 8h. Hoje o job roda a cada 10 minutos. Arquivo incompleto é recusado, mudança fora do normal fica retida para revisão e planilha sem novidade não altera nada. O mesmo caminho já atende uma segunda planilha.
+
+Também fiz:
+
+- um cliente em Python para a API do Apigee, com OAuth2, feito para substituir a carga por CSV (conferido com dados reais, carga definitiva em implantação);
+- cargas diárias em Cloud Run Jobs, descritas em Terraform, publicadas pelo GitLab CI e com o banco versionado no Liquibase;
+- um kanban de obras com regras de movimentação e acesso pela hierarquia das equipes;
+- a migração de um painel de indicadores em HTML único para React e FastAPI.
+
+Uso agentes de IA (Claude Code) para investigar, programar e testar. Tudo passa por testes e revisão, e nada é integrado sem a minha aprovação.
+
+</details>
+
+## Projetos pessoais
 
 <a href="https://github.com/ravanello1/dell-app"><img src="assets/dell-app.svg" alt="Dell App" width="100%"></a>
 
-Sistema de gestão do Dell Beauty Studio, em Curitiba. Reúne agenda, fichas de clientes e estoque, e funciona como PWA: instala no celular e no computador direto pelo navegador.
-
-A agenda foi feita do zero, sem biblioteca de calendário, porque as opções prontas são pensadas para mouse e o app é usado no celular, entre um atendimento e outro. O sistema impede dois atendimentos no mesmo horário e diz com qual cliente o horário conflita. O estoque é calculado a partir do histórico de entradas e saídas, então o saldo sempre pode ser refeito. Como guarda dados pessoais e anotações de saúde, segue a LGPD: cada papel (proprietária, profissional, recepção) vê só o que precisa, e dá para exportar ou apagar os dados de uma cliente.
-
-Por dentro é um monolito dividido em módulos, com testes em Vitest e Playwright, hospedado na Vercel com banco no Turso. [Ver repositório](https://github.com/ravanello1/dell-app)
-
-<br>
+Gestão do Dell Beauty Studio, em Curitiba: agenda sem conflito de horários, fichas de clientes com regras da LGPD e estoque calculado pelo histórico de movimentos. Instala como app no celular. [Ver repositório](https://github.com/ravanello1/dell-app)
 
 <img src="assets/dell-ai.svg" alt="Dell AI" width="100%">
 
-Um painel pessoal para uma estudante de Publicidade e Propaganda. Uma parte mostra o semestre (disciplinas, notas, faltas e entregas, importadas do portal da faculdade). A outra é um espaço de criação com a IArinha, uma assistente que aprende o jeito dela de escrever.
-
-O aprendizado vem de um perfil de estilo que ela mesma aprova e de uma memória dos textos que já finalizou, buscada por similaridade. A IArinha também pesquisa na web e cadastra coisas no sistema a partir da conversa ("marca a resenha como entregue"), sempre mostrando um cartão para confirmar antes de gravar. Ela não consegue apagar nada nem mexer nos dados oficiais da faculdade, e isso é garantido pelo código, não pelo modelo.
-
-A conversa usa o Qwen na nuvem e, se a conexão cair, passa para um modelo local no Ollama. Tudo roda numa VPS com Docker, acessível só pela rede privada do Tailscale. (repositório privado)
-
-<br>
+Painel do semestre de uma estudante de publicidade, com a IArinha: uma assistente que aprende o estilo dela, pesquisa na web e cadastra coisas por conversa, sempre pedindo confirmação. Roda numa VPS própria, com modelo local de reserva. (repositório privado)
 
 <img src="assets/financas.svg" alt="Finanças da Casa" width="100%">
 
-O controle financeiro da família. O mês vai de um salário ao outro em vez de seguir o calendário, e cada mês pode ser fechado para não ser mais alterado.
-
-Os cartões de crédito têm fechamento, vencimento e limite, e as compras podem ser parceladas em até 120 vezes, mantendo separados a compra, a fatura paga e o dinheiro que de fato saiu da conta. Extratos do banco entram por Open Finance, com prévia e sem duplicar lançamentos. Todos os valores são calculados em centavos inteiros e toda alteração fica registrada.
-
-Feito com Next.js 16, PostgreSQL, Prisma e login Google por convite, com testes de integração e de navegador. (repositório privado)
+As finanças da família, com o mês indo de um salário ao outro, cartões e parcelas, importação Open Finance e todos os valores em centavos inteiros. (repositório privado)
 
 ## Outros trabalhos
 
@@ -61,6 +92,7 @@ Feito com Next.js 16, PostgreSQL, Prisma e login Google por convite, com testes 
 <img src="https://img.shields.io/badge/TypeScript-0b0614?style=for-the-badge&logo=typescript&logoColor=ff5a6e" alt="TypeScript">
 <img src="https://img.shields.io/badge/Tailwind_CSS-0b0614?style=for-the-badge&logo=tailwindcss&logoColor=ff5a6e" alt="Tailwind CSS">
 <img src="https://img.shields.io/badge/PWA-0b0614?style=for-the-badge&logo=pwa&logoColor=ff5a6e" alt="PWA">
+<img src="https://img.shields.io/badge/Leaflet-0b0614?style=for-the-badge&logo=leaflet&logoColor=ff5a6e" alt="Leaflet">
 
 **IA**<br>
 <img src="https://img.shields.io/badge/Ollama-1a0b2e?style=for-the-badge&logo=ollama&logoColor=c4a1ff" alt="Ollama">
@@ -76,6 +108,22 @@ Feito com Next.js 16, PostgreSQL, Prisma e login Google por convite, com testes 
 <img src="https://img.shields.io/badge/Docker-06102b?style=for-the-badge&logo=docker&logoColor=5b9bff" alt="Docker">
 <img src="https://img.shields.io/badge/Vercel-06102b?style=for-the-badge&logo=vercel&logoColor=5b9bff" alt="Vercel">
 <img src="https://img.shields.io/badge/Tailscale-06102b?style=for-the-badge&logo=tailscale&logoColor=5b9bff" alt="Tailscale">
+<img src="https://img.shields.io/badge/Python-06102b?style=for-the-badge&logo=python&logoColor=5b9bff" alt="Python">
+<img src="https://img.shields.io/badge/FastAPI-06102b?style=for-the-badge&logo=fastapi&logoColor=5b9bff" alt="FastAPI">
+<img src="https://img.shields.io/badge/SQLAlchemy-06102b?style=for-the-badge&logo=sqlalchemy&logoColor=5b9bff" alt="SQLAlchemy">
+<img src="https://img.shields.io/badge/pandas-06102b?style=for-the-badge&logo=pandas&logoColor=5b9bff" alt="pandas">
+<img src="https://img.shields.io/badge/Keycloak-06102b?style=for-the-badge&logo=keycloak&logoColor=5b9bff" alt="Keycloak">
+<img src="https://img.shields.io/badge/Nginx-06102b?style=for-the-badge&logo=nginx&logoColor=5b9bff" alt="Nginx">
+
+**Nuvem e automação**<br>
+<img src="https://img.shields.io/badge/Google_Cloud-1a0b2e?style=for-the-badge&logo=googlecloud&logoColor=c4a1ff" alt="Google Cloud">
+<img src="https://img.shields.io/badge/Cloud_Run-1a0b2e?style=for-the-badge&logo=googlecloud&logoColor=c4a1ff" alt="Cloud Run">
+<img src="https://img.shields.io/badge/Terraform-1a0b2e?style=for-the-badge&logo=terraform&logoColor=c4a1ff" alt="Terraform">
+<img src="https://img.shields.io/badge/GitLab_CI-1a0b2e?style=for-the-badge&logo=gitlab&logoColor=c4a1ff" alt="GitLab CI">
+<img src="https://img.shields.io/badge/Liquibase-1a0b2e?style=for-the-badge&logo=liquibase&logoColor=c4a1ff" alt="Liquibase">
+<img src="https://img.shields.io/badge/Apigee-1a0b2e?style=for-the-badge" alt="Apigee">
+<img src="https://img.shields.io/badge/Power_Automate-1a0b2e?style=for-the-badge" alt="Power Automate">
+<img src="https://img.shields.io/badge/Apps_Script-1a0b2e?style=for-the-badge&logo=googleappsscript&logoColor=c4a1ff" alt="Google Apps Script">
 
 **Qualidade**<br>
 <img src="https://img.shields.io/badge/Vitest-1a0b2e?style=for-the-badge&logo=vitest&logoColor=c4a1ff" alt="Vitest">
