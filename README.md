@@ -67,9 +67,9 @@ Gestão do Dell Beauty Studio, em Curitiba: agenda sem conflito de horários, fi
 
 Painel do semestre de uma estudante de publicidade, com a IArinha: uma assistente que aprende o estilo dela, pesquisa na web e cadastra coisas por conversa, sempre pedindo confirmação. Roda numa VPS própria, com modelo local de reserva. (repositório privado)
 
-<img src="assets/financas.svg" alt="Finanças da Casa" width="100%">
+<a href="https://github.com/ravanello1/financas-da-casa-publico"><img src="assets/financas.svg" alt="Finanças da Casa" width="100%"></a>
 
-As finanças da família, com o mês indo de um salário ao outro, cartões e parcelas, importação Open Finance e todos os valores em centavos inteiros. (repositório privado)
+As finanças da família, com o mês indo de um salário ao outro, cartões e parcelas, importação Open Finance e todos os valores em centavos inteiros. [Ver repositório](https://github.com/ravanello1/financas-da-casa-publico)
 
 ## Outros trabalhos
 
